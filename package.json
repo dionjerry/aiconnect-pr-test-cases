@@ -1,0 +1,13 @@
+{
+  "name": "aiconnect-pr-test-cases",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Paste a GitHub pull request and get the test cases it needs, written by your own AI through TensorPass AI Connect.",
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test test/*.test.mjs"
+  }
+}

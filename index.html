@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PR Test Case Writer</title>
+  <meta name="description" content="Paste a GitHub pull request and get the test cases it needs, written by your own AI through TensorPass AI Connect.">
+  <style>
+    :root { color-scheme: light dark; font-family: system-ui, sans-serif; }
+    body { margin: 0; }
+    main { max-width: 860px; margin: 0 auto; padding: 32px 20px 48px; }
+    h1 { font-size: 1.8rem; margin: 0 0 8px; }
+    p.lead { margin: 0 0 24px; line-height: 1.5; opacity: 0.85; }
+    ol { line-height: 1.6; padding-left: 20px; margin: 0 0 24px; }
+    footer { font-size: 0.85rem; opacity: 0.7; margin-top: 24px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>PR Test Case Writer</h1>
+    <p class="lead">Paste a public GitHub pull request. The assistant reads its description and diff, then writes the
+      test cases a reviewer should run before merging: what changed, the risks, and each case with steps and the
+      expected result.</p>
+    <ol>
+      <li>Connect your own AI account in the chat (AI Wallet, or sign in with OpenRouter).</li>
+      <li>Paste a pull request address, such as <code>https://github.com/tensorpass/aiconnect/pull/1469</code>.</li>
+      <li>Ask for more cases, edge cases only, or a checklist you can paste into the review.</li>
+    </ol>
+
+    <aiconnect-chat variant="inline" heading="Test case writer" credit
+      system="You are a senior QA engineer. When the visitor gives a GitHub pull request, call read_pull_request first and base every case on what the diff and the description show; never invent behaviour the change does not have. Answer in this order: 1) What changed, in two or three sentences. 2) Risks: what this change could break, including code next to it. 3) Test cases, numbered, each with a title, priority (High, Medium, Low), type (unit, integration, end to end, manual), preconditions, steps and expected result. Cover the happy path, edge cases, invalid input, error handling and regressions. 4) Gaps: what the pull request's own tests leave out. If some files' diffs were left out, say which, and do not guess their contents. Answer in the visitor's language."
+      suggestions='["Write test cases for https://github.com/tensorpass/aiconnect/pull/1469", "Only the edge cases for a pull request I paste"]'
+      tool-labels='{"read_pull_request": "Reading the pull request"}'></aiconnect-chat>
+
+    <footer>Runs in your browser with no server: the pull request is read from GitHub's public API, and the answers
+      come from the AI account you connect. <a href="https://github.com/dionjerry/aiconnect-pr-test-cases">Source</a>.</footer>
+  </main>
+
+  <script type="module">
+    import { createTools } from './src/tools.mjs';
+    document.querySelector('aiconnect-chat').tools = createTools();
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/@tensorpass/aiconnect-elements@0.1.27/dist/aiconnect-elements.js" defer></script>
+</body>
+</html>
